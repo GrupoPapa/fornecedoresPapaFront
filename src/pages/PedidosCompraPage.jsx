@@ -6,6 +6,7 @@ import { mensagemErro } from '../api/http'
 import { useAuth } from '../context/AuthContext'
 import { formatarData, formatarDataHora, formatarMoeda, ROTULO_EVENTO_COMPRA, ROTULO_STATUS_COMPRA } from '../utils/format'
 import Modal from '../components/Modal'
+import LinkCadastroProduto from '../components/LinkCadastroProduto'
 import Campo from '../components/Campo'
 import Paginacao from '../components/Paginacao'
 import SugestoesSystock from '../components/SugestoesSystock'
@@ -166,6 +167,7 @@ function PedidosPortal() {
                   title={admin ? 'Modelo e importação para o fornecedor selecionado no filtro' : undefined}>
             Planilha Excel
           </button>
+          {admin && <LinkCadastroProduto />}
           {admin && (
             <form className="imprimir-winthor" title="Pedido de compra do WinThor no layout da rotina 210"
                   onSubmit={(e) => {

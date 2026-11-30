@@ -37,6 +37,9 @@ export default function LoginPage() {
         <h1>Portal do Fornecedor</h1>
         <p className="sub">Cadastro de produtos · entre com o seu código de fornecedor ou e-mail.</p>
 
+        {local.state?.de?.startsWith('/produtos/novo') && !erro && (
+          <div className="aviso info">Entre com seu usuário para começar o cadastro do produto.</div>
+        )}
         {erro && <div className="aviso erro">{erro}</div>}
 
         <div className="formulario">
