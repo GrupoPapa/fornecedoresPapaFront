@@ -6,7 +6,7 @@ import { mensagemErro } from '../api/http'
 import { useAuth } from '../context/AuthContext'
 import { formatarData, formatarDataHora, formatarMoeda, ROTULO_EVENTO_COMPRA, ROTULO_STATUS_COMPRA } from '../utils/format'
 import Modal from '../components/Modal'
-import LinkCadastroProduto from '../components/LinkCadastroProduto'
+import LinkPedidoCompra from '../components/LinkPedidoCompra'
 import Campo from '../components/Campo'
 import Paginacao from '../components/Paginacao'
 import SugestoesSystock from '../components/SugestoesSystock'
@@ -167,7 +167,6 @@ function PedidosPortal() {
                   title={admin ? 'Modelo e importação para o fornecedor selecionado no filtro' : undefined}>
             Planilha Excel
           </button>
-          {admin && <LinkCadastroProduto />}
           {admin && (
             <form className="imprimir-winthor" title="Pedido de compra do WinThor no layout da rotina 210"
                   onSubmit={(e) => {
@@ -278,6 +277,7 @@ function PedidosPortal() {
                   <button type="button" className="btn-secundario btn-pequeno" onClick={() => verHistorico(p)}>
                     Histórico
                   </button>
+                  {admin && <LinkPedidoCompra pedido={p} />}
                   {admin && !p.numSugestaoErp && (
                     <button type="button" className="btn-perigo btn-pequeno" title="Excluir o pedido de vez"
                             onClick={() => setExcluindo({ pedido: p })}>

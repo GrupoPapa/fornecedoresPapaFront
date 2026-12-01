@@ -400,3 +400,5 @@ tr.linha-detalhe > td { background: #fafbfc; padding: 10px 14px 14px; }
 .imprimir-winthor input { width: 150px; }
 .etiqueta.AGUARDANDO_DIRETORIA { background: #f3e8fb; color: #6b2c91; }
 .link-cadastro { width: 100%; font-family: monospace; margin-bottom: 8px; }
+.bloco-mensagem-link { display: flex; flex-direction: column; gap: 4px; width: 100%; }
+.mensagem-link { width: 100%; box-sizing: border-box; font-family: inherit; resize: vertical; }

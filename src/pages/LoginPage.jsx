@@ -40,6 +40,9 @@ export default function LoginPage() {
         {local.state?.de?.startsWith('/produtos/novo') && !erro && (
           <div className="aviso info">Entre com seu usuário para começar o cadastro do produto.</div>
         )}
+        {/^\/compras\/\d+/.test(local.state?.de || '') && !erro && (
+          <div className="aviso info">Entre com seu usuário para abrir o pedido de compra.</div>
+        )}
         {erro && <div className="aviso erro">{erro}</div>}
 
         <div className="formulario">
