@@ -6,7 +6,7 @@ export default function RotaProtegida({ children, somenteAdmin = false, somenteF
   const local = useLocation()
 
   if (!usuario) {
-    return <Navigate to="/login" state={{ de: local.pathname }} replace />
+    return <Navigate to="/login" state={{ de: local.pathname + local.search }} replace />
   }
   if (somenteAdmin && !admin) {
     return <Navigate to="/pedidos" replace />

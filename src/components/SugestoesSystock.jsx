@@ -1,10 +1,11 @@
 import { Fragment, useCallback, useEffect, useMemo, useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate, useSearchParams } from 'react-router-dom'
 import { systockApi } from '../api/servicos'
 import { mensagemErro } from '../api/http'
 import { formatarData, formatarMoeda, formatarNumero, ROTULO_STATUS_COMPRA } from '../utils/format'
 import Campo from './Campo'
 import Modal from './Modal'
+import { LinkSugestaoSystock } from './LinkPedidoCompra'
 
 function normalizar(t) {
   return String(t ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
@@ -52,8 +53,11 @@ export default function SugestoesSystock({ admin, fornecedores }) {
   const [dados, setDados] = useState(null)
   const [carregando, setCarregando] = useState(true)
   const [erro, setErro] = useState('')
-  const [filtros, setFiltros] = useState({ termo: '', status: '', fornecedorId: '', trazidas: '' })
-  const [aberta, setAberta] = useState(null)
+  // link enviado ao fornecedor: /compras?aba=systock&sugestao=123 ja abre essa sugestao
+  const [parametros] = useSearchParams()
+  const sugestaoDoLink = (parametros.get('sugestao') || '').replace(/\D/g, '')
+  const [filtros, setFiltros] = useState({ termo: sugestaoDoLink, status: '', fornecedorId: '', trazidas: '' })
+  const [aberta, setAberta] = useState(sugestaoDoLink ? Number(sugestaoDoLink) : null)
   const [confirmar, setConfirmar] = useState(null)
   const [trazendo, setTrazendo] = useState(false)
 
@@ -231,6 +235,7 @@ export default function SugestoesSystock({ admin, fornecedores }) {
                             onClick={() => setAberta(aberta === s.idPedido ? null : s.idPedido)}>
                       {aberta === s.idPedido ? 'Ocultar itens' : 'Ver itens'}
                     </button>
+                    {admin && <>{' '}<LinkSugestaoSystock sugestao={s} /></>}
                   </td>
                 </tr>
                 {aberta === s.idPedido && (

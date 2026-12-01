@@ -48,6 +48,29 @@ async function copiarTexto(texto) {
  */
 export default function LinkPedidoCompra({ pedido }) {
   const link = `${window.location.origin}/compras/${pedido.id}`
+  return <BotaoLinkMensagem titulo={`Link do pedido ${pedido.numero}`} link={link}
+                            gerarMensagem={() => mensagemPadrao(pedido, link)} />
+}
+
+/** Link de uma sugestao do Systock: abre a sugestao para o fornecedor (ou o pedido, se ja trazida). */
+export function LinkSugestaoSystock({ sugestao: s }) {
+  const origem = window.location.origin
+  const link = s.importado
+    ? `${origem}/compras/${s.importado.pedidoId}`
+    : `${origem}/compras?aba=systock&sugestao=${s.idPedido}`
+  const ola = s.nomeFornecedor ? `Olá, ${s.nomeFornecedor}!` : 'Olá!'
+  const corpo = s.importado
+    ? `A sugestão de compra nº ${s.idPedido} já está no portal como o pedido ${s.importado.numero}. Segue o link:`
+    : `Temos uma sugestão de compra (nº ${s.idPedido}, ${s.qtdItens} item(ns)) para você no Portal do Fornecedor. `
+      + 'Abra o link, confira os itens e clique em "Editar pedido" para ajustar quantidades e preços e enviar para análise:'
+  const mensagem = `${ola}\n\n${corpo}\n${link}\n\nPara abrir, entre com o seu usuário do portal.\n\nGrupo Papa - Compras`
+  return <BotaoLinkMensagem titulo={`Link da sugestão ${s.idPedido}`} link={link} gerarMensagem={() => mensagem}
+                            aviso={s.fornecedorIdPortal ? null
+                              : 'Este fornecedor ainda não tem cadastro no portal: cadastre o fornecedor e o usuário dele antes de enviar o link.'} />
+}
+
+/** Botao "Link" + janela com a mensagem editavel e as opcoes de copiar. */
+export function BotaoLinkMensagem({ titulo, link, gerarMensagem, aviso }) {
   const [texto, setTexto] = useState(null) // null = fechado
   const [copiado, setCopiado] = useState(false)
 
@@ -62,7 +85,7 @@ export default function LinkPedidoCompra({ pedido }) {
   }
 
   function abrir() {
-    const t = mensagemPadrao(pedido, link)
+    const t = gerarMensagem()
     setTexto(t)
     copiar(t)
   }
@@ -70,11 +93,11 @@ export default function LinkPedidoCompra({ pedido }) {
   return (
     <>
       <button type="button" className="btn-secundario btn-pequeno" onClick={abrir}
-              title="Copiar a mensagem com o link deste pedido para enviar ao fornecedor">
+              title="Copiar a mensagem com o link para enviar ao fornecedor">
         Link
       </button>
       {texto !== null && (
-        <Modal titulo={`Link do pedido ${pedido.numero}`} aoFechar={() => setTexto(null)}
+        <Modal titulo={titulo} aoFechar={() => setTexto(null)}
                rodape={<>
                  <button type="button" className="btn-secundario" onClick={() => setTexto(null)}>Fechar</button>
                  <button type="button" className="btn-secundario" onClick={() => copiar(link)}>Copiar só o link</button>
@@ -82,6 +105,7 @@ export default function LinkPedidoCompra({ pedido }) {
                    {copiado ? 'Copiado!' : 'Copiar mensagem'}
                  </button>
                </>}>
+          {aviso && <div className="aviso atencao">{aviso}</div>}
           {copiado && <div className="aviso sucesso">Copiado. É só colar no e-mail ou no WhatsApp do fornecedor.</div>}
           <div className="bloco-mensagem-link">
             <span className="texto-suave">Mensagem (pode editar antes de copiar)</span>
