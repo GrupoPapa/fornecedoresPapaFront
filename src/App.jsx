@@ -14,6 +14,7 @@ import FarFormPage from './pages/FarFormPage'
 import FornecedoresPage from './pages/admin/FornecedoresPage'
 import UsuariosPage from './pages/admin/UsuariosPage'
 import ImpressaoPedidoPage from './pages/ImpressaoPedidoPage'
+import ImpressaoAnaliseSugestaoPage from './pages/ImpressaoAnaliseSugestaoPage'
 
 export default function App() {
   return (
@@ -40,6 +41,8 @@ export default function App() {
 
       {/* impressao do pedido de compra do WinThor: pagina sem o menu do portal */}
       <Route path="/compras/:id/impressao/:numPed" element={<RotaProtegida><ImpressaoPedidoPage /></RotaProtegida>} />
+      <Route path="/admin/systock/:id/analise"
+             element={<RotaProtegida somenteAdmin><ImpressaoAnaliseSugestaoPage /></RotaProtegida>} />
       <Route path="/admin/impressao-pedido/:numPed"
              element={<RotaProtegida somenteAdmin><ImpressaoPedidoPage /></RotaProtegida>} />
 

@@ -68,3 +68,37 @@
   .nao-imprimir { display: none !important; }
   .folha-pedido { box-shadow: none; margin: 0; }
 }
+
+/* ---- analise da sugestao de compra (A4 paisagem) ---- */
+.impressao-barra-larga { max-width: 297mm; }
+.folha-analise {
+  width: 297mm; min-height: 200mm; margin: 0 auto 24px; padding: 8mm 9mm; box-sizing: border-box;
+  background: #fff; color: #000; box-shadow: 0 1px 6px rgba(0,0,0,.15);
+  font-family: Helvetica, Arial, sans-serif; font-size: 8.5pt; line-height: 1.35;
+}
+.folha-analise table { width: 100%; margin: 0; background: transparent; box-shadow: none; border-radius: 0; }
+.folha-analise th, .folha-analise td {
+  background: transparent; color: #000; text-transform: none; letter-spacing: 0; height: auto;
+}
+.folha-analise tr, .folha-analise tbody tr:hover { background: transparent; }
+.an-cabecalho { display: flex; justify-content: space-between; gap: 10mm; border-bottom: 1.5px solid #000; padding-bottom: 4px; margin-bottom: 6px; }
+.an-titulo { font-size: 12pt; font-weight: 700; margin-bottom: 2px; }
+.an-direita { text-align: right; font-size: 8pt; }
+.folha-analise .an-itens { border-collapse: collapse; }
+.an-itens th { border: 1px solid #000; font-weight: 700; font-size: 7.5pt; padding: 3px 4px; text-align: center; vertical-align: bottom; }
+.an-itens td { border: 1px solid #777; padding: 3px 4px; font-size: 8pt; text-align: center; vertical-align: middle; height: 8mm; }
+.an-itens .esq { text-align: left; }
+.an-itens .num { text-align: right; white-space: nowrap; }
+.an-itens .an-col-compra { width: 24mm; background: #f6f6f6; }
+.an-sub { font-size: 6.5pt; color: #444; }
+.an-rodape { margin-top: 6px; font-size: 7pt; color: #444; }
+
+/* pagina nomeada: so a analise sai em paisagem (o pedido da 210 continua em retrato) */
+.folha-analise { page: analise; }
+@page analise { size: A4 landscape; margin: 0; }
+
+@media print {
+  .folha-analise { box-shadow: none; margin: 0; }
+  .an-itens tr { page-break-inside: avoid; }
+  .an-itens thead { display: table-header-group; }
+}

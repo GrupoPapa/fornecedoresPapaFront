@@ -236,6 +236,8 @@ export default function SugestoesSystock({ admin, fornecedores }) {
                       {aberta === s.idPedido ? 'Ocultar itens' : 'Ver itens'}
                     </button>
                     {admin && <>{' '}<LinkSugestaoSystock sugestao={s} /></>}
+                    {admin && <>{' '}<a className="btn-secundario btn-pequeno" href={`/admin/systock/${s.idPedido}/analise`}
+                                       target="_blank" rel="noreferrer" title="Imprimir a análise da sugestão (PDF)">Imprimir análise</a></>}
                   </td>
                 </tr>
                 {aberta === s.idPedido && (
