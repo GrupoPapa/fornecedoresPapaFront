@@ -3,6 +3,7 @@ import { useParams } from 'react-router-dom'
 import { systockApi } from '../api/servicos'
 import { mensagemErro } from '../api/http'
 import { formatarData, formatarDataHora } from '../utils/format'
+import { indicadorPreco } from '../components/SugestoesSystock'
 import './ImpressaoPedidoPage.css'
 
 /**
@@ -87,6 +88,7 @@ export default function ImpressaoAnaliseSugestaoPage() {
               <th className="num">Qtde. sugestão Systock</th>
               <th className="num an-col-compra">Qtde. sugestão compra</th>
               <th className="num">Preço atual</th>
+              <th className="num">Indicador (%)</th>
             </tr>
           </thead>
           <tbody>
@@ -107,6 +109,7 @@ export default function ImpressaoAnaliseSugestaoPage() {
                   <td className="num">{qtd(i.quantidadeSugerida)}</td>
                   <td className="an-col-compra"></td>
                   <td className="num">{moeda(i.preco)}</td>
+                  <td className="num">{indic(indicadorPreco(u, i.preco))}</td>
                 </tr>
               )
             })}
@@ -115,10 +118,16 @@ export default function ImpressaoAnaliseSugestaoPage() {
         <div className="an-rodape">
           {itens.length} item(ns) · Estoque disponível = estoque − reservado − bloqueado − pendente (WinThor).
           Pedidos pendentes = compras já pedidas e ainda não recebidas.
+          Indicador = variação do preço atual sobre o valor da última entrada.
         </div>
       </div>
     </>
   )
+}
+
+function indic(v) {
+  if (v === null) return '-'
+  return `${v > 0 ? '▲ ' : v < 0 ? '▼ ' : ''}${Math.abs(v).toFixed(2).replace('.', ',')}`
 }
 
 function qtd(v) {

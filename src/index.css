@@ -402,3 +402,8 @@ tr.linha-detalhe > td { background: #fafbfc; padding: 10px 14px 14px; }
 .link-cadastro { width: 100%; font-family: monospace; margin-bottom: 8px; }
 .bloco-mensagem-link { display: flex; flex-direction: column; gap: 4px; width: 100%; }
 .mensagem-link { width: 100%; box-sizing: border-box; font-family: inherit; resize: vertical; }
+
+/* indicador (%) do preco atual x ultima entrada, como no Systock */
+.indicador-preco { display: inline-block; padding: 1px 8px; border-radius: 10px; font-size: 12px; font-weight: 600; white-space: nowrap; background: #eef0f2; color: var(--cor-texto-suave); }
+.indicador-preco.maior { background: #fdecea; color: var(--cor-erro); }
+.indicador-preco.menor { background: #e8f5ec; color: var(--cor-sucesso); }

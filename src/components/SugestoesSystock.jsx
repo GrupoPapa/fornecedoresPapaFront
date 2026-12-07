@@ -20,11 +20,28 @@ const ROTULO_STATUS = {
 
 const CLASSE_STATUS = { AB: 'RASCUNHO', CT: 'EM_ANALISE', PARA_EXPORTACAO: 'ENVIADO', FN: 'APROVADO' }
 
+/** Indicador (%) como no Systock: quanto o preco atual difere do valor da ultima entrada. */
+export function indicadorPreco(ultima, preco) {
+  const valor = Number(ultima?.valorUnitario)
+  if (!(valor > 0) || preco === null || preco === undefined || preco === '' || !(Number(preco) > 0)) return null
+  return ((Number(preco) - valor) / valor) * 100
+}
+
+export function Indicador({ ultima, preco }) {
+  const v = indicadorPreco(ultima, preco)
+  if (v === null) return <span className="texto-suave">-</span>
+  const cls = Math.abs(v) < 0.005 ? 'igual' : v > 0 ? 'maior' : 'menor'
+  return (
+    <span className={`indicador-preco ${cls}`}
+          title={`Preço atual ${v > 0 ? 'acima' : v < 0 ? 'abaixo' : 'igual'} do valor da última entrada (${formatarMoeda(ultima.valorUnitario)})`}>
+      {v > 0 ? '▲ ' : v < 0 ? '▼ ' : ''}{Math.abs(v).toFixed(2).replace('.', ',')}
+    </span>
+  )
+}
+
 /** Valor da ultima entrada no WinThor, com a data e quanto o preco da sugestao difere dele. */
 export function UltimaEntrada({ ultima, preco }) {
   if (!ultima) return <span className="texto-suave">Sem entrada</span>
-  const valor = Number(ultima.valorUnitario)
-  const dif = valor > 0 && preco != null ? ((Number(preco) - valor) / valor) * 100 : null
   const detalhe = [
     ultima.numNota && `NF ${ultima.numNota}`,
     ultima.codFilial && `filial ${ultima.codFilial}`,
@@ -36,9 +53,6 @@ export function UltimaEntrada({ ultima, preco }) {
       {formatarMoeda(ultima.valorUnitario)}
       <span className="ultima-entrada-detalhe">
         {formatarData(ultima.data)}
-        {dif != null && Math.abs(dif) >= 0.05 && (
-          <span className={dif > 0 ? 'dif-maior' : 'dif-menor'}> {dif > 0 ? '+' : ''}{dif.toFixed(1).replace('.', ',')}%</span>
-        )}
       </span>
     </span>
   )
@@ -255,7 +269,9 @@ export default function SugestoesSystock({ admin, fornecedores }) {
                             <th>Cód. interno</th><th>Cód. fábrica</th><th>Descrição</th><th>Embalagem</th>
                             <th className="numero">Últ. entrada</th>
                             <th className="numero">Qtde. sugerida</th><th className="numero">Qtde.</th>
-                            <th className="numero">Preço atual</th><th className="numero">Total</th>
+                            <th className="numero">Preço atual</th>
+                            <th className="numero" title="Variação do preço atual sobre o valor da última entrada">Indicador (%)</th>
+                            <th className="numero">Total</th>
                           </tr>
                         </thead>
                         <tbody>
@@ -275,6 +291,7 @@ export default function SugestoesSystock({ admin, fornecedores }) {
                               <td className="numero">{i.quantidadeSugerida == null ? '-' : formatarNumero(i.quantidadeSugerida)}</td>
                               <td className="numero">{formatarNumero(i.quantidade)}</td>
                               <td className="numero">{formatarMoeda(i.preco)}</td>
+                              <td className="numero"><Indicador ultima={i.ultimaEntrada} preco={i.preco} /></td>
                               <td className="numero">{formatarMoeda(i.valorTotal)}</td>
                             </tr>
                           ))}

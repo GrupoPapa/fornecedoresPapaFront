@@ -8,7 +8,7 @@ import {
   ROTULO_STATUS, ROTULO_STATUS_COMPRA, ROTULO_TIPO_COMPRA, ROTULO_EVENTO_COMPRA } from '../utils/format'
 import Campo from '../components/Campo'
 import Modal from '../components/Modal'
-import { UltimaEntrada } from '../components/SugestoesSystock'
+import { UltimaEntrada, Indicador } from '../components/SugestoesSystock'
 
 const LIMITE_CATALOGO = 2000
 
@@ -340,8 +340,8 @@ export default function PedidoCompraPage() {
   const nomeFilial = (cod) => filiais.find((f) => f.codigo === cod)?.nome
   const mostrarSugerida = !!pedido?.systockId
   const mostrarUltEntrada = !mostrarComparativo
-  const colunasAntesTotal = 5 + (mostrarSugerida ? 1 : 0) + (mostrarUltEntrada ? 1 : 0)
-  const colunasItens = 7 + (mostrarSugerida ? 1 : 0) + (mostrarUltEntrada ? 1 : 0) + (mostrarComparativo ? 3 : 0) + (editavel ? 1 : 0)
+  const colunasAntesTotal = 5 + (mostrarSugerida ? 1 : 0) + (mostrarUltEntrada ? 2 : 0)
+  const colunasItens = 7 + (mostrarSugerida ? 1 : 0) + (mostrarUltEntrada ? 2 : 0) + (mostrarComparativo ? 3 : 0) + (editavel ? 1 : 0)
 
   return (
     <div className="pedido-compra">
@@ -552,6 +552,7 @@ export default function PedidoCompraPage() {
                 {mostrarSugerida && <th className="numero" title="Quantidade que o Systock calculou">Qtde. sugerida</th>}
                 <th className="numero">Quantidade</th>
                 <th className="numero">Preço unit.</th>
+                {mostrarUltEntrada && <th className="numero" title="Variação do preço sobre o valor da última entrada">Indicador (%)</th>}
                 <th className="numero">Total</th>
                 {mostrarComparativo && <th className="numero">Último preço</th>}
                 {mostrarComparativo && <th className="numero">Variação</th>}
@@ -613,6 +614,9 @@ export default function PedidoCompraPage() {
                           <span className="valor-systock">Systock: {formatarMoeda(i.precoSystock)}</span>
                         )}
                       </td>
+                      {mostrarUltEntrada && (
+                        <td className="numero">{i.id ? <Indicador ultima={i.ultimaEntrada} preco={pr || null} /> : '-'}</td>
+                      )}
                       <td className="numero">{q && pr ? formatarMoeda(q * pr) : '-'}</td>
                       {mostrarComparativo && (
                         <td className="numero">
