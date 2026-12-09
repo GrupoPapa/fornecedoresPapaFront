@@ -1,5 +1,6 @@
 import { Navigate, Route, Routes } from 'react-router-dom'
 import Layout from './components/Layout'
+import InicioPage from './pages/InicioPage'
 import RotaProtegida from './components/RotaProtegida'
 import LoginPage from './pages/LoginPage'
 import TrocarSenhaPage from './pages/TrocarSenhaPage'
@@ -22,6 +23,7 @@ export default function App() {
       <Route path="/login" element={<LoginPage />} />
 
       <Route element={<RotaProtegida><Layout /></RotaProtegida>}>
+        <Route path="/inicio" element={<InicioPage />} />
         <Route path="/pedidos" element={<PedidosPage />} />
         <Route path="/pedidos/:id" element={<PedidoDetalhePage />} />
         <Route path="/compras" element={<PedidosCompraPage />} />
@@ -50,8 +52,8 @@ export default function App() {
         <RotaProtegida><TrocarSenhaPage /></RotaProtegida>
       } />
 
-      <Route path="/" element={<Navigate to="/pedidos" replace />} />
-      <Route path="*" element={<Navigate to="/pedidos" replace />} />
+      <Route path="/" element={<Navigate to="/inicio" replace />} />
+      <Route path="*" element={<Navigate to="/inicio" replace />} />
     </Routes>
   )
 }

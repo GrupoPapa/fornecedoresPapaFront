@@ -8,13 +8,18 @@ import { formatarDataHora, ROTULO_STATUS_PEDIDO } from '../utils/format'
 import Campo from '../components/Campo'
 import Paginacao from '../components/Paginacao'
 
+/** Filtro de situacao vindo dos atalhos da pagina inicial (?status=...). */
+function statusDaUrl() {
+  return new URLSearchParams(window.location.search).get('status') || ''
+}
+
 export default function PedidosPage() {
   const { admin } = useAuth()
   const navegar = useNavigate()
 
   const [dados, setDados] = useState({ conteudo: [], pagina: 0, totalPaginas: 0, totalElementos: 0 })
   const [fornecedores, setFornecedores] = useState([])
-  const [filtros, setFiltros] = useState({ termo: '', status: '', fornecedorId: '' })
+  const [filtros, setFiltros] = useState(() => ({ termo: '', status: statusDaUrl(), fornecedorId: '' }))
   const [pagina, setPagina] = useState(0)
   const [carregando, setCarregando] = useState(true)
   const [erro, setErro] = useState('')

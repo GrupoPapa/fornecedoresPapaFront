@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { NavLink, Outlet } from 'react-router-dom'
+import { Link, NavLink, Outlet } from 'react-router-dom'
 import { authApi } from '../api/servicos'
 import { useAuth } from '../context/AuthContext'
 import { formatarCnpj } from '../utils/format'
@@ -18,7 +18,7 @@ export default function Layout() {
   return (
     <div className="app">
       <header className="topo">
-        <h1>Portal do Fornecedor</h1>
+        <h1><Link to="/inicio" className="marca">Portal do Fornecedor</Link></h1>
         <div className="usuario">
           <div className="identificacao">
             {!admin && vinculados.length > 1 ? (
@@ -53,6 +53,7 @@ export default function Layout() {
       </header>
 
       <nav className="menu">
+        <NavLink to="/inicio" className={classe}>Início</NavLink>
         <NavLink to="/pedidos" className={classe}>Cadastro de produtos</NavLink>
         <NavLink to="/compras" className={classe}>Pedidos de compra</NavLink>
         <NavLink to="/produtos" className={classe}>Todos os produtos</NavLink>

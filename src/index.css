@@ -419,3 +419,72 @@ tr.linha-detalhe > td { background: #fafbfc; padding: 10px 14px 14px; }
 .cnpj-chip { display: inline-flex; align-items: center; gap: 4px; padding: 2px 4px 2px 10px; border-radius: 12px; background: #eef0f2; font-size: 12px; }
 .cnpj-chip button { border: 0; background: transparent; cursor: pointer; font-size: 15px; line-height: 1; padding: 0 4px; color: #666; }
 .cnpj-chip button:hover { color: var(--cor-erro); }
+
+/* ---------------------------------------------------------- pagina inicial */
+.topo h1 .marca { color: #fff; text-decoration: none; }
+.inicio { max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: 22px; }
+.inicio h3 { font-size: 15px; margin: 0 0 10px; }
+.inicio-titulo-secao { color: var(--cor-texto); }
+.inicio-boas-vindas {
+  border-radius: 12px; padding: 22px 26px; color: #fff;
+  background: linear-gradient(120deg, var(--cor-primaria) 0%, #d23a2f 100%);
+  box-shadow: var(--sombra);
+}
+.inicio-boas-vindas h2 { margin: 0 0 4px; font-size: 24px; }
+.inicio-boas-vindas p { margin: 0; opacity: .95; }
+.inicio-boas-vindas .inicio-empresa { margin-top: 8px; font-size: 13px; font-weight: 600; opacity: .9; }
+.inicio-boas-vindas .inicio-empresa span { font-weight: 400; }
+
+.inicio-atencao { background: #fff; border: 1px solid var(--cor-borda); border-radius: 12px; padding: 16px 20px; box-shadow: var(--sombra); }
+.atencao-ok { display: flex; align-items: center; gap: 8px; color: var(--cor-sucesso); font-weight: 600; }
+.atencao-lista { display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+.atencao-item {
+  display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 10px;
+  background: #fff7e6; border: 1px solid #f3dfb0; color: var(--cor-texto); text-decoration: none;
+  transition: transform .12s ease, box-shadow .12s ease;
+}
+.atencao-item strong { font-size: 20px; color: var(--cor-alerta); min-width: 28px; text-align: center; }
+.atencao-item .seta { margin-left: auto; color: var(--cor-alerta); font-weight: 700; }
+.atencao-item:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(16,24,40,.08); }
+
+.inicio-cards { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); }
+.inicio-card {
+  --cor-card: var(--cor-primaria); --fundo-card: #fdecec;
+  background: #fff; border: 1px solid var(--cor-borda); border-top: 4px solid var(--cor-card);
+  border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 8px;
+  box-shadow: var(--sombra); transition: transform .15s ease, box-shadow .15s ease;
+}
+.inicio-card:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(16,24,40,.10); }
+.inicio-card.cor-azul { --cor-card: #0b5cad; --fundo-card: #e7f0fb; }
+.inicio-card.cor-verde { --cor-card: #1a7f37; --fundo-card: #e6f4ea; }
+.inicio-card.cor-laranja { --cor-card: #c26100; --fundo-card: #fdf0e2; }
+.inicio-card.cor-roxo { --cor-card: #6f42c1; --fundo-card: #f0eafb; }
+.inicio-card.cor-cinza { --cor-card: #4b5563; --fundo-card: #eef0f2; }
+.inicio-card-topo { display: flex; align-items: flex-start; justify-content: space-between; }
+.inicio-icone {
+  width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center;
+  background: var(--fundo-card); color: var(--cor-card);
+}
+.inicio-numero { font-size: 26px; font-weight: 700; color: var(--cor-card); text-align: right; line-height: 1; }
+.inicio-numero small { display: block; font-size: 11px; font-weight: 500; color: var(--cor-texto-suave); margin-top: 3px; }
+.inicio-card h4 { margin: 4px 0 0; font-size: 16px; }
+.inicio-card p { margin: 0; color: var(--cor-texto-suave); line-height: 1.45; flex: 1; }
+.inicio-acoes { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+.inicio-acoes a { text-decoration: none; display: inline-flex; align-items: center; padding: 7px 13px; font-size: 13px; font-weight: 500; border-radius: var(--raio); border: 1px solid transparent; }
+.inicio-acoes a.btn-secundario { border-color: var(--cor-borda); }
+.inicio-card .inicio-acoes .btn-primario { background: var(--cor-card); }
+.inicio-card .inicio-acoes .btn-primario:hover { filter: brightness(.92); }
+
+.inicio-passos ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); counter-reset: passo; }
+.inicio-passos li { display: flex; gap: 12px; background: #fff; border: 1px solid var(--cor-borda); border-radius: 12px; padding: 14px; position: relative; }
+.inicio-passos .passo-numero {
+  flex: none; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--cor-primaria); color: #fff; font-weight: 700;
+}
+.inicio-passos p { margin: 3px 0 0; color: var(--cor-texto-suave); font-size: 13px; line-height: 1.4; }
+
+@media (max-width: 640px) {
+  .inicio-boas-vindas { padding: 18px; }
+  .inicio-boas-vindas h2 { font-size: 20px; }
+  .atencao-lista { grid-template-columns: 1fr; }
+}

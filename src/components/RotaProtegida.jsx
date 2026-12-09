@@ -9,10 +9,10 @@ export default function RotaProtegida({ children, somenteAdmin = false, somenteF
     return <Navigate to="/login" state={{ de: local.pathname + local.search }} replace />
   }
   if (somenteAdmin && !admin) {
-    return <Navigate to="/pedidos" replace />
+    return <Navigate to="/inicio" replace />
   }
   if (somenteFar && !admin && !usuario.farHabilitado) {
-    return <Navigate to="/pedidos" replace />
+    return <Navigate to="/inicio" replace />
   }
   return children
 }

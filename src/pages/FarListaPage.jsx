@@ -8,6 +8,11 @@ import Campo from '../components/Campo'
 import Modal from '../components/Modal'
 import Paginacao from '../components/Paginacao'
 
+/** Filtro de situacao vindo dos atalhos da pagina inicial (?status=...). */
+function statusDaUrl() {
+  return new URLSearchParams(window.location.search).get('status') || ''
+}
+
 const FILTROS_VAZIOS = { termo: '', status: '', motivoId: '', baixaFiscal: '', dataDe: '', dataAte: '', fornecedorId: '' }
 
 export default function FarListaPage() {
@@ -17,7 +22,7 @@ export default function FarListaPage() {
   const [dados, setDados] = useState({ conteudo: [], pagina: 0, totalPaginas: 0, totalElementos: 0 })
   const [motivos, setMotivos] = useState([])
   const [fornecedores, setFornecedores] = useState([])
-  const [filtros, setFiltros] = useState(FILTROS_VAZIOS)
+  const [filtros, setFiltros] = useState(() => ({ ...FILTROS_VAZIOS, status: statusDaUrl() }))
   const [pagina, setPagina] = useState(0)
   const [carregando, setCarregando] = useState(true)
   const [erro, setErro] = useState('')
