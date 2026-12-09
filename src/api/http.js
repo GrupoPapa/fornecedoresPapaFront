@@ -10,6 +10,11 @@ http.interceptors.request.use((config) => {
   if (token) {
     config.headers.Authorization = `Bearer ${token}`
   }
+  // CNPJ escolhido no seletor do topo (usuario com mais de um fornecedor vinculado)
+  const fornecedor = localStorage.getItem('cfp_fornecedor_ativo')
+  if (token && fornecedor) {
+    config.headers['X-Fornecedor-Id'] = fornecedor
+  }
   return config
 })
 
@@ -20,6 +25,7 @@ http.interceptors.response.use(
     if (status === 401 && !window.location.pathname.startsWith('/login')) {
       localStorage.removeItem('cfp_token')
       localStorage.removeItem('cfp_usuario')
+      localStorage.removeItem('cfp_fornecedor_ativo')
       window.location.href = '/login'
     }
     return Promise.reject(error)

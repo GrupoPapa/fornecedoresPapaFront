@@ -18,20 +18,45 @@ export function AuthProvider({ children }) {
   const entrar = useCallback(async (usuario, senha) => {
     const dados = await authApi.login(usuario, senha)
     localStorage.setItem('cfp_token', dados.token)
-    localStorage.setItem('cfp_usuario', JSON.stringify(dados.usuario))
-    setUsuario(dados.usuario)
-    return dados.usuario
+    localStorage.removeItem('cfp_fornecedor_ativo')
+    let u = dados.usuario
+    // volta no ultimo CNPJ que o usuario usou, se ainda estiver vinculado a ele
+    const ultimo = localStorage.getItem(`cfp_fornecedor_usuario_${u.id}`)
+    if (ultimo && String(ultimo) !== String(u.fornecedorId) && (u.fornecedores || []).some((f) => String(f.id) === ultimo)) {
+      localStorage.setItem('cfp_fornecedor_ativo', ultimo)
+      try { u = await authApi.me() } catch { localStorage.removeItem('cfp_fornecedor_ativo') }
+    }
+    localStorage.setItem('cfp_usuario', JSON.stringify(u))
+    setUsuario(u)
+    return u
   }, [])
 
   const sair = useCallback(() => {
     localStorage.removeItem('cfp_token')
     localStorage.removeItem('cfp_usuario')
+    localStorage.removeItem('cfp_fornecedor_ativo')
     setUsuario(null)
   }, [])
 
   const atualizarUsuario = useCallback((novo) => {
+    // o backend so aceita CNPJ vinculado: guarda o que ele realmente usou
+    if (novo?.fornecedorId && (novo.fornecedores || []).length > 1) {
+      localStorage.setItem('cfp_fornecedor_ativo', String(novo.fornecedorId))
+    } else {
+      localStorage.removeItem('cfp_fornecedor_ativo')
+    }
     localStorage.setItem('cfp_usuario', JSON.stringify(novo))
     setUsuario(novo)
+  }, [])
+
+  /** Troca o CNPJ em uso e recarrega a tela, para tudo vir do fornecedor escolhido. */
+  const trocarFornecedor = useCallback((fornecedorId) => {
+    const atual = lerUsuarioSalvo()
+    localStorage.setItem('cfp_fornecedor_ativo', String(fornecedorId))
+    if (atual?.id) localStorage.setItem(`cfp_fornecedor_usuario_${atual.id}`, String(fornecedorId))
+    // sai de telas de um registro (pedido, produto...) que sao do CNPJ anterior
+    const secao = window.location.pathname.split('/')[1] || 'pedidos'
+    window.location.assign(`/${secao}`)
   }, [])
 
   const valor = useMemo(() => ({
@@ -40,8 +65,9 @@ export function AuthProvider({ children }) {
     admin: usuario?.perfil === 'ADMIN',
     entrar,
     sair,
-    atualizarUsuario
-  }), [usuario, entrar, sair, atualizarUsuario])
+    atualizarUsuario,
+    trocarFornecedor
+  }), [usuario, entrar, sair, atualizarUsuario, trocarFornecedor])
 
   return <AuthContext.Provider value={valor}>{children}</AuthContext.Provider>
 }

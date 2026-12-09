@@ -5,7 +5,8 @@ import { useAuth } from '../context/AuthContext'
 import { formatarCnpj } from '../utils/format'
 
 export default function Layout() {
-  const { usuario, admin, sair, atualizarUsuario } = useAuth()
+  const { usuario, admin, sair, atualizarUsuario, trocarFornecedor } = useAuth()
+  const vinculados = usuario?.fornecedores || []
 
   // recarrega o usuario ao abrir o portal: libera/esconde modulos (ex.: FAR) sem novo login
   useEffect(() => {
@@ -20,10 +21,25 @@ export default function Layout() {
         <h1>Portal do Fornecedor</h1>
         <div className="usuario">
           <div className="identificacao">
-            <span>
-              {usuario?.nome}
-              {usuario?.fornecedorNome ? ` · ${usuario.fornecedorNome}` : ' · Administrador'}
-            </span>
+            {!admin && vinculados.length > 1 ? (
+              <span className="seletor-cnpj">
+                {usuario?.nome} ·
+                <select value={usuario.fornecedorId ?? ''} aria-label="Trocar de CNPJ"
+                        title="Trocar de CNPJ"
+                        onChange={(e) => e.target.value && trocarFornecedor(e.target.value)}>
+                  {vinculados.map((f) => (
+                    <option key={f.id} value={f.id} disabled={f.ativo === false}>
+                      {f.razaoSocial}{f.cnpj ? ` · ${formatarCnpj(f.cnpj)}` : ''}{f.ativo === false ? ' (inativo)' : ''}
+                    </option>
+                  ))}
+                </select>
+              </span>
+            ) : (
+              <span>
+                {usuario?.nome}
+                {usuario?.fornecedorNome ? ` · ${usuario.fornecedorNome}` : ' · Administrador'}
+              </span>
+            )}
             {usuario?.fornecedorNome && (usuario.fornecedorCodErp || usuario.fornecedorCnpj) && (
               <span className="dados-fornecedor">
                 {usuario.fornecedorCodErp && <>Cód. <strong>{usuario.fornecedorCodErp}</strong></>}

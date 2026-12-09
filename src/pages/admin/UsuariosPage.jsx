@@ -7,7 +7,7 @@ import Modal from '../../components/Modal'
 import Paginacao from '../../components/Paginacao'
 
 const VAZIO = { nome: '', email: '', perfil: 'FORNECEDOR', fornecedorId: '',
-  senhaProvisoria: '', ativo: true, enviarEmail: true, aprovaDiretoria: false }
+  senhaProvisoria: '', ativo: true, enviarEmail: true, aprovaDiretoria: false, adicionais: [] }
 
 export default function UsuariosPage() {
   const [dados, setDados] = useState({ conteudo: [], pagina: 0, totalPaginas: 0, totalElementos: 0 })
@@ -54,7 +54,10 @@ export default function UsuariosPage() {
       senhaProvisoria: edicao.senhaProvisoria || null,
       ativo: edicao.ativo,
       enviarEmail: edicao.enviarEmail !== false,
-      aprovaDiretoria: edicao.perfil === 'ADMIN' ? !!edicao.aprovaDiretoria : false
+      aprovaDiretoria: edicao.perfil === 'ADMIN' ? !!edicao.aprovaDiretoria : false,
+      fornecedoresAdicionais: edicao.perfil === 'FORNECEDOR'
+        ? (edicao.adicionais || []).filter((id) => String(id) !== String(edicao.fornecedorId)).map(Number)
+        : []
     }
     try {
       if (edicao.id) {
@@ -136,12 +139,23 @@ export default function UsuariosPage() {
                 <td>{u.perfil === 'ADMIN' ? 'Administrador' : 'Fornecedor'}
                   {u.aprovaDiretoria && <span className="etiqueta AGUARDANDO_DIRETORIA" style={{ marginLeft: 6 }}>Diretoria</span>}</td>
                 <td>{u.fornecedorNome
-                  ? `${u.fornecedorCodErp ? `${u.fornecedorCodErp} - ` : ''}${u.fornecedorNome}` : '-'}</td>
+                  ? `${u.fornecedorCodErp ? `${u.fornecedorCodErp} - ` : ''}${u.fornecedorNome}` : '-'}
+                  {(u.fornecedores || []).length > 1 && (
+                    <span className="etiqueta EM_ANALISE" style={{ marginLeft: 6 }}
+                          title={u.fornecedores.slice(1).map((f) => `${f.codErp ? `${f.codErp} - ` : ''}${f.razaoSocial}`).join('\n')}>
+                      +{u.fornecedores.length - 1} CNPJ(s)
+                    </span>
+                  )}</td>
                 <td>{u.ativo ? 'Ativo' : 'Inativo'}</td>
                 <td>{formatarDataHora(u.ultimoAcesso)}</td>
                 <td className="acoes">
                   <button type="button" className="btn-secundario btn-pequeno"
-                          onClick={() => { setEdicao({ ...u, fornecedorId: u.fornecedorId ?? '', senhaProvisoria: '' }); setErros({}) }}>
+                          onClick={() => {
+                            setEdicao({
+                              ...u, fornecedorId: u.fornecedorId ?? '', senhaProvisoria: '',
+                              adicionais: (u.fornecedores || []).map((f) => f.id).filter((id) => id !== u.fornecedorId)
+                            }); setErros({})
+                          }}>
                     Editar
                   </button>
                   <button type="button" className="btn-secundario btn-pequeno"
@@ -190,6 +204,38 @@ export default function UsuariosPage() {
                         {f.codFornecedorErp ? `${f.codFornecedorErp} - ` : '(sem código) - '}{f.razaoSocial}
                       </option>
                     ))}
+                  </select>
+                </Campo>
+              )}
+              {edicao.perfil === 'FORNECEDOR' && (
+                <Campo label="Outros CNPJs deste usuário" ajuda="O fornecedor troca de CNPJ pelo seletor no topo do portal.">
+                  <div className="cnpjs-vinculados">
+                    {(edicao.adicionais || []).length === 0 && (
+                      <span className="texto-suave">Nenhum. Vincule outros CNPJs para o fornecedor trocar entre eles sem sair do portal.</span>
+                    )}
+                    {(edicao.adicionais || []).map((id) => {
+                      const f = fornecedores.find((x) => String(x.id) === String(id))
+                      return (
+                        <span key={id} className="cnpj-chip">
+                          {f ? `${f.codFornecedorErp ? `${f.codFornecedorErp} - ` : ''}${f.razaoSocial}` : `Fornecedor ${id}`}
+                          <button type="button" aria-label="Remover CNPJ" title="Remover"
+                                  onClick={() => setEdicao({ ...edicao, adicionais: edicao.adicionais.filter((x) => x !== id) })}>×</button>
+                        </span>
+                      )
+                    })}
+                  </div>
+                  <select value="" onChange={(e) => {
+                    const id = Number(e.target.value)
+                    if (id) setEdicao({ ...edicao, adicionais: [...(edicao.adicionais || []), id] })
+                  }}>
+                    <option value="">+ Vincular outro CNPJ...</option>
+                    {fornecedoresOrdenados
+                      .filter((f) => String(f.id) !== String(edicao.fornecedorId) && !(edicao.adicionais || []).includes(f.id))
+                      .map((f) => (
+                        <option key={f.id} value={f.id}>
+                          {f.codFornecedorErp ? `${f.codFornecedorErp} - ` : '(sem código) - '}{f.razaoSocial}
+                        </option>
+                      ))}
                   </select>
                 </Campo>
               )}
