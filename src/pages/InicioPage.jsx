@@ -157,6 +157,11 @@ function cardsFornecedor(t, far) {
       numero: t.produtos?.aprovado, rotuloNumero: 'aprovados',
       acoes: [{ rotulo: 'Ver produtos', para: '/produtos' }]
     },
+    {
+      titulo: 'Meus indicadores', icone: 'grafico', cor: 'roxo',
+      texto: 'Acompanhe quanto foi aprovado, o tempo de análise, seus produtos mais comprados e a variação de preço.',
+      acoes: [{ rotulo: 'Ver indicadores', para: '/bi' }]
+    },
     far && {
       titulo: 'Controle de avarias (FAR)', icone: 'alerta', cor: 'laranja',
       texto: 'Registre produtos que chegaram avariados, anexe fotos e acompanhe a análise e a baixa fiscal.',
@@ -194,6 +199,11 @@ function cardsAdmin(t, far) {
       acoes: [{ rotulo: 'Em análise', para: '/far?status=EM_ANALISE' }, { rotulo: 'Todas as FARs', para: '/far' }]
     },
     {
+      titulo: 'B.I. - Indicadores', icone: 'grafico', cor: 'azul',
+      texto: 'Valores de compras, tempo de análise, ranking de fornecedores, avarias e produtos mais comprados.',
+      acoes: [{ rotulo: 'Abrir B.I.', para: '/bi' }]
+    },
+    {
       titulo: 'Fornecedores', icone: 'predio', cor: 'roxo',
       texto: 'Cadastre fornecedores a partir do WinThor e libere módulos como o controle de avarias.',
       acoes: [{ rotulo: 'Gerenciar fornecedores', para: '/admin/fornecedores' }]
@@ -228,6 +238,7 @@ function Icone({ nome }) {
     alerta: <><path d="M12 3L2 21h20L12 3z" /><path d="M12 10v5M12 18v.5" /></>,
     predio: <><path d="M4 21V5l8-3v19M12 9h8v12" /><path d="M7 8h2M7 12h2M7 16h2M15 13h2M15 17h2" /><path d="M2 21h20" /></>,
     pessoas: <><circle cx="9" cy="8" r="3.5" /><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5" /><circle cx="17" cy="9" r="2.5" /><path d="M16.5 14.5c2.6.2 4.4 2 5 5" /></>,
+    grafico: <><path d="M3 3v18h18" /><path d="M7 15v2M11 11v6M15 13v4M19 7v10" /></>,
     ok: <><circle cx="12" cy="12" r="9" /><path d="M8 12.5l2.7 2.7L16 10" /></>
   }[nome]
   return (

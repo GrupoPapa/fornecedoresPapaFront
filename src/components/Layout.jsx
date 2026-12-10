@@ -54,6 +54,7 @@ export default function Layout() {
 
       <nav className="menu">
         <NavLink to="/inicio" className={classe}>Início</NavLink>
+        <NavLink to="/bi" className={classe}>{admin ? 'B.I.' : 'Indicadores'}</NavLink>
         <NavLink to="/pedidos" className={classe}>Cadastro de produtos</NavLink>
         <NavLink to="/compras" className={classe}>Pedidos de compra</NavLink>
         <NavLink to="/produtos" className={classe}>Todos os produtos</NavLink>

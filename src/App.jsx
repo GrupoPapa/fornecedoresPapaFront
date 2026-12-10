@@ -1,6 +1,7 @@
 import { Navigate, Route, Routes } from 'react-router-dom'
 import Layout from './components/Layout'
 import InicioPage from './pages/InicioPage'
+import BiPage from './pages/BiPage'
 import RotaProtegida from './components/RotaProtegida'
 import LoginPage from './pages/LoginPage'
 import TrocarSenhaPage from './pages/TrocarSenhaPage'
@@ -24,6 +25,7 @@ export default function App() {
 
       <Route element={<RotaProtegida><Layout /></RotaProtegida>}>
         <Route path="/inicio" element={<InicioPage />} />
+        <Route path="/bi" element={<BiPage />} />
         <Route path="/pedidos" element={<PedidosPage />} />
         <Route path="/pedidos/:id" element={<PedidoDetalhePage />} />
         <Route path="/compras" element={<PedidosCompraPage />} />

@@ -215,3 +215,8 @@ export const importacaoApi = {
     { params: fornecedorId ? { fornecedorId } : {}, responseType: 'blob', timeout: 60000 }).then((r) => r.data),
   importarCompra: (arquivo, fornecedorId) => enviarPlanilha('/api/importacao/pedidos-compra', arquivo, fornecedorId)
 }
+
+export const biApi = {
+  /** indicadores do periodo; admin pode filtrar por fornecedor */
+  indicadores: (params) => http.get('/api/bi', { params, timeout: 60000 }).then((r) => r.data)
+}
