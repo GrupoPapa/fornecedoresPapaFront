@@ -513,7 +513,12 @@ export default function FarFormPage() {
                                          // mantem a descricao gravada enquanto o codigo nao mudar
                                          descricaoProduto: descricao ?? (codigo === item.codigoProduto ? item.descricaoProduto : '')
                                        })} />
-                  {item.descricaoProduto && <span className="descricao-produto">{item.descricaoProduto}</span>}
+                </Campo>
+                <Campo label="Descrição">
+                  <div className={`far-item-descricao ${item.descricaoProduto ? 'ok' : ''}`}
+                       title={item.descricaoProduto || undefined}>
+                    {item.descricaoProduto || '-'}
+                  </div>
                 </Campo>
                 <Campo label="Qtd." obrigatorio erro={erroItem(n, 'quantidade')}>
                   <input type="number" inputMode="numeric" min={1} step={1} value={item.quantidade} disabled={!editavel}

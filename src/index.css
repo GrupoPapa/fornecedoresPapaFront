@@ -321,7 +321,7 @@ td.quebra { white-space: normal; min-width: 180px; }
 .far-itens-cabecalho { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
 .far-item {
   display: grid; gap: 10px; align-items: start;
-  grid-template-columns: 28px minmax(220px, 2fr) 110px minmax(220px, 1.6fr) auto;
+  grid-template-columns: 28px minmax(130px, 0.9fr) minmax(200px, 2fr) 90px minmax(200px, 1.4fr) auto;
   border: 1px solid var(--cor-borda); border-radius: var(--raio); padding: 10px 12px; background: #fcfcfd;
 }
 .far-item-numero {
@@ -333,14 +333,14 @@ td.quebra { white-space: normal; min-width: 180px; }
 .motivo-linha select { flex: 1; min-width: 0; }
 .descricao-produto { font-size: 12px; color: var(--cor-sucesso); }
 @media (max-width: 900px) {
-  .far-item { grid-template-columns: 28px 1fr 110px; }
-  .far-item > .campo:nth-of-type(3) { grid-column: 2 / -1; }
+  .far-item { grid-template-columns: 28px 150px 1fr 90px; }
+  .far-item > .campo:nth-of-type(4) { grid-column: 2 / -1; }
   .far-item-remover { grid-column: 2 / -1; justify-self: start; margin-top: 0; }
 }
 @media (max-width: 520px) {
   .far-item { grid-template-columns: 1fr; }
   .far-item-numero { margin-top: 0; }
-  .far-item > .campo:nth-of-type(3), .far-item-remover { grid-column: auto; }
+  .far-item > .campo:nth-of-type(4), .far-item-remover { grid-column: auto; }
 }
 .verificacao-nota { font-size: 12px; }
 .verificacao-nota.nf-ok { color: var(--cor-sucesso); }
@@ -643,3 +643,11 @@ a.bi-destaque:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(
 .bi-verba-resumo .fora { background: #fff; border: 1px dashed var(--cor-borda); }
 .bi-verba-resumo em { font-style: normal; color: var(--cor-texto-suave); }
 .bi-verba-nota { display: block; font-size: 11px; color: var(--cor-texto-suave); }
+
+/* FAR: descricao do produto na mesma linha do codigo, qtd e motivo */
+.far-item-descricao {
+  display: block; line-height: 36px; padding: 0 10px; border-radius: var(--raio);
+  border: 1px solid var(--cor-borda); background: #f4f6f8; color: var(--cor-texto-suave); font-size: 13px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; box-sizing: border-box;
+}
+.far-item-descricao.ok { color: var(--cor-sucesso); font-weight: 600; background: #f1f9f3; }
