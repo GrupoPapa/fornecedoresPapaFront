@@ -23,13 +23,12 @@ export default function Layout() {
           <div className="identificacao">
             {!admin && vinculados.length > 1 ? (
               <span className="seletor-cnpj">
-                {usuario?.nome} ·
                 <select value={usuario.fornecedorId ?? ''} aria-label="Trocar de CNPJ"
                         title="Trocar de CNPJ"
                         onChange={(e) => e.target.value && trocarFornecedor(e.target.value)}>
                   {vinculados.map((f) => (
                     <option key={f.id} value={f.id} disabled={f.ativo === false}>
-                      {f.razaoSocial}{f.cnpj ? ` · ${formatarCnpj(f.cnpj)}` : ''}{f.ativo === false ? ' (inativo)' : ''}
+                      {f.codErp ? `${f.codErp} - ` : ''}{f.razaoSocial}{f.cnpj ? ` · ${formatarCnpj(f.cnpj)}` : ''}{f.ativo === false ? ' (inativo)' : ''}
                     </option>
                   ))}
                 </select>
@@ -42,6 +41,7 @@ export default function Layout() {
             )}
             {usuario?.fornecedorNome && (usuario.fornecedorCodErp || usuario.fornecedorCnpj) && (
               <span className="dados-fornecedor">
+                {!admin && vinculados.length > 1 && usuario?.nome && <>Usuário <strong>{usuario.nome}</strong> · </>}
                 {usuario.fornecedorCodErp && <>Cód. <strong>{usuario.fornecedorCodErp}</strong></>}
                 {usuario.fornecedorCodErp && usuario.fornecedorCnpj && ' · '}
                 {usuario.fornecedorCnpj && <>CNPJ <strong>{formatarCnpj(usuario.fornecedorCnpj)}</strong></>}
