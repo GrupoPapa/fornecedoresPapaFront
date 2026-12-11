@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { biApi, fornecedoresApi } from '../api/servicos'
+import VerbasPainel from '../components/VerbasPainel'
 import { mensagemErro } from '../api/http'
 import { useAuth } from '../context/AuthContext'
 import {
@@ -32,6 +33,7 @@ export default function BiPage() {
   const [dados, setDados] = useState(null)
   const [carregando, setCarregando] = useState(true)
   const [erro, setErro] = useState('')
+  const [verbasDados, setVerbasDados] = useState(null)
 
   useEffect(() => {
     if (!admin) return
@@ -60,6 +62,8 @@ export default function BiPage() {
   const f = d.far
   const pr = d.precos || {}
   const visaoGeral = admin && !fornecedorId
+  const vk = verbasDados?.kpis || {}
+  const cardVerba = !!verbasDados && !verbasDados.visaoGeral
   const cot = d.cotacoes || {}
   const st = d.systock || {}
   const systockAbertas = (st.quantidade || 0) + (cot.abertas?.doSystock || 0)
@@ -118,12 +122,13 @@ export default function BiPage() {
                       valor={formatarMoeda(c.valorAprovadoPeriodo)}
                       detalhe={`${num(c.aprovadosPeriodo)} pedido(s) no período`}
                       para="/compras?status=APROVADO" />
-            {d.verba ? (
+            {cardVerba ? (
               <Destaque cor="roxo" icone="carteira" titulo="Verba a receber"
-                        valor={d.verba.saldoAReceber != null ? formatarMoeda(d.verba.saldoAReceber) : '-'}
-                        detalhe={d.verba.vencendo30Dias > 0 ? `${formatarMoeda(d.verba.vencendo30Dias)} vencem em 30 dias`
-                          : `${num(d.verba.quantidadeComSaldo)} verba(s) com saldo`}
-                        ancora="#verba" />
+                        valor={formatarMoeda(vk.vlSaldo)}
+                        detalhe={vk.vlVencidas > 0 ? `${formatarMoeda(vk.vlVencidas)} vencida(s)`
+                          : vk.vlVencendo30Dias > 0 ? `${formatarMoeda(vk.vlVencendo30Dias)} vencem em 30 dias`
+                            : `${num(vk.qtAtivas)} verba(s) no período`}
+                        ancora="#verbas" />
             ) : (
               <Destaque cor="roxo" icone="caixa" titulo={admin ? 'Produtos aguardando análise' : 'Produtos aprovados'}
                         valor={num(admin ? p.porStatus?.ENVIADO : p.porStatus?.APROVADO)}
@@ -174,71 +179,16 @@ export default function BiPage() {
             </Painel>
           </div>
 
-          {d.verba && (
-            <div id="verba">
-              <Painel titulo="Verba com a PMC" nota="Verbas do fornecedor e do grupo dele no WinThor. Saldo = valor da verba − aplicado (estornos voltam ao saldo).">
-                {d.verba.aviso && <p className="bi-nota">{d.verba.aviso}</p>}
-                <div className="bi-verba-resumo">
-                  <div className="principal">
-                    <small>Saldo a receber</small>
-                    <strong>{formatarMoeda(d.verba.saldoAReceber)}</strong>
-                    <span className="bi-verba-nota">verbas não vencidas: valor − aplicado</span>
-                  </div>
-                  <div className="parte">
-                    <small>↳ desse saldo, vence em até 30 dias</small>
-                    <strong className={d.verba.vencendo30Dias > 0 ? 'atencao' : ''}>{formatarMoeda(d.verba.vencendo30Dias)}</strong>
-                  </div>
-                  <div className="parte">
-                    <small>↳ desse saldo, em mercadoria (bonificação)</small>
-                    <strong>{formatarMoeda(d.verba.emMercadoria)}</strong>
-                  </div>
-                  <div className="fora">
-                    <small>Vencida com saldo <em>(fora do total)</em></small>
-                    <strong className={d.verba.vencida > 0 ? 'critico' : ''}>{formatarMoeda(d.verba.vencida)}</strong>
-                  </div>
-                </div>
-                <p className="bi-nota">
-                  Lançado no período: <b>{formatarMoeda(d.verba.lancadaPeriodo)}</b>
-                  {d.verba.aApurar > 0 && <> · <b>{d.verba.aApurar}</b> verba(s) com valor ainda a apurar (sem saldo definido)</>}
-                </p>
-                {(d.verba.verbas || []).length === 0 ? <Vazio texto="Nenhuma verba com saldo." /> : (
-                  <table className="bi-tabela">
-                    <thead><tr><th>Verba</th><th>Forma</th><th>Emissão</th><th>Vencimento</th>
-                      <th className="numero">Valor</th><th className="numero">Aplicado</th><th className="numero">Saldo</th></tr></thead>
-                    <tbody>
-                      {d.verba.verbas.map((v) => (
-                        <tr key={v.numVerba}>
-                          <td><b>{v.numVerba}</b>
-                            {v.situacao === 'A_APURAR' && <span className="bi-cot-situacao">a apurar</span>}
-                            {v.situacao === 'PARCIAL' && <span className="bi-cot-situacao">parcial</span>}
-                            {v.historico && <div className="bi-mov-desc">{v.historico}</div>}</td>
-                          <td>{v.mercadoria ? 'Mercadoria' : formaPgto(v.formaPgto)}</td>
-                          <td>{v.emissao ? formatarDataBr(v.emissao) : '-'}</td>
-                          <td>{v.vencimento ? formatarDataBr(v.vencimento) : '-'}
-                            {v.situacao === 'VENCIDA' && <span className="etiqueta REPROVADO" style={{ marginLeft: 6 }}>vencida</span>}</td>
-                          <td className="numero">{v.situacao === 'A_APURAR' ? 'a apurar' : formatarMoeda(v.valor)}</td>
-                          <td className="numero">{v.aplicado != null ? formatarMoeda(v.aplicado) : '-'}</td>
-                          <td className="numero"><b>{v.saldo != null ? formatarMoeda(v.saldo) : '-'}</b></td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                )}
-                {d.verba.quantidadeComSaldo > (d.verba.verbas || []).length && (
-                  <p className="bi-nota">Mostrando {d.verba.verbas.length} de {d.verba.quantidadeComSaldo} verbas com saldo.</p>
-                )}
-              </Painel>
-            </div>
-          )}
+          <VerbasPainel fornecedorId={admin ? fornecedorId : null} admin={admin} aoCarregar={setVerbasDados} />
 
           <div className="bi-kpis">
-            {d.verba && (
+            {cardVerba && (
               <Kpi icone="caixa" titulo={admin ? 'Produtos aguardando análise' : 'Produtos aprovados'}
                    valor={num(admin ? p.porStatus?.ENVIADO : p.porStatus?.APROVADO)}
                    detalhe={admin ? `${num(p.enviadosPeriodo)} enviado(s) no período` : `de ${num(p.total)} cadastrado(s)`}
                    para={admin ? '/pedidos?status=ENVIADO' : '/produtos'} />
             )}
-            {!(admin && !d.verba) && (
+            {!(admin && !cardVerba) && (
               <Kpi icone="relogio" titulo="Cadastros de produtos em análise" valor={num(p.porStatus?.ENVIADO)}
                    detalhe="enviados, aguardando a análise da PMC" para="/pedidos?status=ENVIADO" />
             )}

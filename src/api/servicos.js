@@ -220,3 +220,9 @@ export const biApi = {
   /** indicadores do periodo; admin pode filtrar por fornecedor */
   indicadores: (params) => http.get('/api/bi', { params, timeout: 60000 }).then((r) => r.data)
 }
+
+export const verbasBiApi = {
+  /** verbas (WinThor) do periodo de emissao; admin pode filtrar por fornecedor */
+  painel: (params) => http.get('/api/bi/verbas', { params, timeout: 120000 }).then((r) => r.data),
+  detalhe: (numVerba) => http.get(`/api/bi/verbas/${numVerba}`, { timeout: 60000 }).then((r) => r.data)
+}
